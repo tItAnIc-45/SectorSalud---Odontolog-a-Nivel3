@@ -1,0 +1,30 @@
+/* ==========================================================================
+   BOTONES Y ENLACES
+   ========================================================================== */
+.nav-cta, .btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  font-size: 13px; font-weight: 600; letter-spacing: .02em;
+  padding: 16px 26px; border: 0; border-radius: 999px; cursor: pointer;
+  transition: transform .25s, box-shadow .25s, background .25s;
+}
+.nav-cta, .btn-gold {
+  background: linear-gradient(135deg, var(--gold-hi), var(--gold) 55%, #d9a526);
+  color: #14283a;
+  box-shadow: 0 8px 22px #e9b93a40, inset 0 1px 0 #ffffff80;
+}
+.nav-cta:hover, .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 14px 30px #e9b93a59, inset 0 1px 0 #ffffff80; }
+.btn-dark { background: var(--navy); color: #fff; }
+.btn-dark:hover { background: var(--teal); transform: translateY(-2px); }
+html[data-theme="dark"] .btn-dark { background: var(--turq); color: #072431; }
+.nav-cta { padding: 13px 22px; font-size: 12.5px; }
+
+.text-link, .under-link {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-size: 13px; font-weight: 600;
+}
+.text-link { color: #fff; border-bottom: 1px solid #ffffff55; padding-bottom: 4px; transition: color .25s, border-color .25s; }
+.text-link:hover { color: var(--gold-hi); border-color: var(--gold-hi); }
+.under-link { color: var(--text); border-bottom: 1.5px solid var(--gold); padding-bottom: 6px; margin-top: 12px; transition: gap .25s, color .25s; }
+.under-link:hover { gap: 15px; color: var(--accent); }
+.plain-link { color: var(--turq-deep); border-bottom: 1px solid currentColor; }
+html[data-theme="dark"] .plain-link { color: var(--turq); }

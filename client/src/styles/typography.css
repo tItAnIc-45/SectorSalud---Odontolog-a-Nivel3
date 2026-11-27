@@ -1,0 +1,20 @@
+/* ==========================================================================
+   TIPOGRAFÍA COMÚN
+   ========================================================================== */
+.hero h1, .section h2, .feature-copy h2, .appointment h2, .intro h2,
+.service-body h3, .promo-content h2, .footer-phrase {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-variation-settings: "opsz" 120;
+  letter-spacing: -.02em;
+}
+.hero h1 em, .section h2 em, .promo-content h2 em { font-style: italic; color: var(--gold); font-weight: 400; }
+
+/* Etiqueta numerada "02 / NOSOTROS" */
+.tag {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--accent);
+}
+.tag b { font-family: var(--serif); font-weight: 500; font-size: 14px; letter-spacing: .04em; }
+.tag i { width: 34px; height: 1px; background: currentColor; opacity: .7; }

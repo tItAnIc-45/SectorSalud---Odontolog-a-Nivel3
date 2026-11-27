@@ -1,0 +1,62 @@
+/* Registro, ingreso y portal del paciente. Usa los mismos tokens que styles.css */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #c79a1c;outline-offset:2px}
+.plain-link{color:#1d5a6e;border-bottom:1px solid #e9b93a}.have-account a{color:#f6d673;border-bottom:1px solid #e9b93a}
+.screen-msg{min-height:60vh;display:grid;place-items:center;color:var(--muted);font-size: 14px}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid #cfd9d6;color:var(--navy);padding:10px 16px;font-size: 12px;font-weight: 600;cursor:pointer}.btn-ghost:hover{background:#f3f6f4}
+.form-error,.form-info{font-size: 0.875rem;line-height:1.5;margin:12px 0 0;padding:10px 12px;border-left:3px solid}.form-error{background:#fdf0ee;border-color:#c0452f;color:#8a2c1b}.form-info{background:#e6f4ea;border-color:#2e8b57;color:#14532d}
+button:disabled{cursor:not-allowed}.btn:disabled{opacity:.6;transform:none}
+
+/* Auth */
+.auth-page{display:grid;grid-template-columns:.9fr 1.1fr;min-height:100vh}
+.auth-aside{background:linear-gradient(160deg,#122c3d,#1d5a6e);color:#fff;padding:44px 56px;display:flex;flex-direction:column;justify-content:space-between;gap:40px}.auth-aside .brand-footer small{color:#bdd0d2}
+.auth-aside h1{font-family:var(--serif);font-weight:500;font-size:clamp(36px,3.6vw,50px);line-height:1.1;letter-spacing:-1.4px;margin:0 0 20px;max-width:430px}.auth-aside p{font-size: 14px;line-height:1.8;color:#d4e4e8;max-width:400px}.auth-aside .check-list li{color:#e4eff1;font-size: 13px}.auth-aside .check-list svg{color:#e9b93a}
+.auth-main{display:grid;place-items:center;padding:40px 24px;background:var(--cream)}
+.auth-card{width:min(440px,100%);background:#fff;padding:34px 38px;box-shadow:0 20px 50px #0a1e2b14}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #e5e9e6;margin-bottom:26px}.auth-tabs button{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:12px 4px;font-size: 13px;font-weight: 600;color:#8a999e;cursor:pointer}.auth-tabs button.on{color:var(--navy);border-color:#e9b93a}
+.auth-card h2{font-family:var(--serif);font-weight:500;font-size: 28px;letter-spacing:-.8px;margin:0 0 8px;color:var(--ink)}
+.auth-card label,.book-bar label{display:block;font-size: 12px;font-weight: 600;margin:16px 0 0;color:#47616a}
+.auth-card input:not([type=checkbox]),.book-bar select{display:block;width:100%;margin-top:7px;padding:13px 14px;border:1px solid #d9e1de;background:#fbfcfa;color:#26434c;font-size: 16px;outline:none}.auth-card input:focus,.book-bar select:focus{border-color:#c79a1c}
+.auth-card label.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;line-height:1.55;color:#5f747b}.auth-card label.check input{margin-top:3px;accent-color:#8a6409;width:16px;height:16px}
+.auth-card .form-submit{margin-top:22px;font-size: 13px}.demo-note{font-size: 12px;color:#8a999e;margin:16px 0 0;line-height:1.5}
+
+/* Portal */
+.demo-bar{background:#fbf1d3;color:#6b4c06;font-size: 12px;text-align:center;padding:8px 16px}
+.portal{background:var(--cream);min-height:100vh}
+.portal-user{display:flex;align-items:center;gap:18px;font-size: 13px;color:#55717c}.portal-user strong{color:var(--navy)}
+.portal-hero{background:linear-gradient(115deg,#122c3d,#1d5a6e);color:#fff;padding:40px 0 38px}.portal-hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(34px,4vw,46px);letter-spacing:-1.3px;margin:0 0 10px}.portal-hero p{margin:0;font-size: 14px;color:#d4e4e8;max-width:520px;line-height:1.7}
+.portal-grid{display:grid;grid-template-columns:1fr 340px;gap:28px;padding:34px 0 80px;align-items:start}
+.scheduler,.panel{background:#fff;padding:28px 30px;border:1px solid #edf0eb}.panel{padding:22px 24px}.side{display:grid;gap:16px}
+.panel h2{font-family:var(--serif);font-weight:500;font-size: 22px;margin:0 0 14px;color:var(--ink)}
+.week-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.week-bar h2{font-family:var(--serif);font-weight:500;font-size: 24px;margin:0;color:var(--ink)}
+.week-bar button{width:38px;height:38px;display:grid;place-items:center;background:#fff;border:1px solid #d9e1de;color:var(--navy);cursor:pointer}.week-bar button:hover:not(:disabled){background:var(--lime);border-color:var(--lime)}.week-bar button:disabled{opacity:.35}
+.day-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px}
+.day-tile{display:flex;flex-direction:column;align-items:center;gap:3px;padding:14px 6px;background:#fff;border:1px solid #d9e1de;color:var(--ink);cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+.day-tile .d-name{font-size: 12px;color:#5f747b}.day-tile .d-num{font-family:var(--serif);font-size: 30px;line-height:1.1}.day-tile .d-note{font-size: 12px;font-weight: 600;color:#8a6409}
+.day-tile:hover:not(:disabled){border-color:var(--teal)}
+.day-tile.sel{background:var(--navy);border-color:var(--navy);color:#fff}.day-tile.sel .d-name{color:#c0d6db}.day-tile.sel .d-note{color:var(--lime)}
+.day-tile.full .d-note{color:#8a999e}.day-tile.past,.day-tile.blocked{background:#f3f5f4;color:#a2aeb1}.day-tile.past .d-note,.day-tile.blocked .d-note,.day-tile.past .d-name,.day-tile.blocked .d-name{color:#a2aeb1}.day-tile.blocked .d-note{text-decoration:none}
+.slots-title{font-family:var(--serif);font-weight:500;font-size: 22px;margin:30px 0 14px;color:var(--ink)}
+.slot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.slot{display:flex;flex-direction:column;gap:3px;align-items:flex-start;padding:12px 14px;background:#fff;border:1px solid #d9e1de;color:var(--ink);cursor:pointer;text-align:left}.slot strong{font-size: 14px}.slot small{font-size: 12px;color:#8a6409;font-weight: 600}
+.slot.free:hover{border-color:var(--teal)}.slot.sel{background:var(--navy);border-color:var(--navy);color:#fff}.slot.sel small{color:var(--lime)}
+.slot.busy,.slot.past{background:#f3f5f4;color:#a2aeb1}.slot.busy strong,.slot.past strong{text-decoration:line-through}.slot.busy small,.slot.past small{color:#a2aeb1}
+.slot.mine{background:var(--lime);border-color:var(--lime)}.slot.mine small{color:#173746}
+.book-bar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px 22px;margin-top:24px;padding:20px 22px;background:#f4f7f3;border-left:3px solid #e9b93a}
+.book-bar>div{flex:1 1 180px}.book-bar small{display:block;font-size: 12px;color:var(--muted)}.book-bar strong{display:block;font-size: 15px;margin-top:4px}.book-bar label{flex:1 1 200px;margin:0}.book-bar .btn{font-size: 13px}
+.empty{font-size: 13px;line-height:1.7;color:#71838a;margin:18px 0 0}.panel .empty{margin:0}
+.list{list-style:none;margin:0;padding:0}.list li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px 0;border-top:1px solid #edf0eb}.list li:first-child{border-top:0;padding-top:0}
+.list strong{display:block;font-size: 13px}.list small{display:block;font-size: 12px;color:#71838a;margin-top:4px;line-height:1.5}
+.history li{border-left:3px solid #e9b93a;padding-left:12px;border-top:0;padding-top:6px;padding-bottom:6px}
+.link-btn{background:none;border:0;color:#a0392a;font-size: 12px;font-weight: 600;cursor:pointer;text-decoration:underline;padding:4px}
+.help a{display:flex;align-items:center;gap:8px;font-size: 13px;color:#1d5a6e;margin-top:10px}.help h2{margin-bottom:4px}
+
+@media(max-width:900px){.portal-grid{grid-template-columns:1fr}.auth-page{grid-template-columns:1fr}.auth-aside{padding:30px 24px;gap:28px}.auth-aside h1{font-size: 34px}.auth-aside .check-list,.auth-aside .text-link{display:none}}
+@media(max-width:700px){.scheduler{padding:20px 16px}.day-grid{grid-template-columns:repeat(3,1fr)}.auth-card{padding:26px 22px}.portal-user>span{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Mis citas: las acciones van debajo del texto, alineadas a la izquierda */
+.portal .list li { flex-wrap: wrap; }
+.portal .appt-actions { width: 100%; margin-top: 6px; display: flex; gap: 6px 16px; flex-wrap: wrap; align-items: center; }
+.portal .list li .appt-actions { flex-direction: row; justify-content: flex-start; align-items: center; text-align: left; }
+
+.portal .appt-actions a, .portal .appt-actions .link-btn { font-size: 0.875rem; }

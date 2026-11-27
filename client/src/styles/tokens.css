@@ -1,0 +1,57 @@
+/* ==========================================================================
+   TU PLUS ODONTOLOGÍA · SISTEMA DE DISEÑO
+   Paleta tomada del logo y del colibrí: azul profundo (#122c3d como en
+   tupluslatam.com), dorado y turquesa. Tipografía: Fraunces (títulos, con
+   cursiva para la palabra destacada) + Manrope (texto).
+   El modo claro/oscuro se controla con html[data-theme].
+   ========================================================================== */
+
+:root {
+  font-family: "Manrope Variable", "Manrope", system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+
+  /* Marca */
+  --navy: #122c3d;
+  --deep: #0a1e2b;
+  --teal: #1d5a6e;
+  --gold: #e9b93a;
+  --gold-hi: #f6d673;
+  --gold-deep: #a97a0b;
+  --turq: #25c4d2;
+  --turq-deep: #0c8a9b;
+  --lime: var(--gold);          /* alias para el portal y el panel */
+
+  /* Tema claro (por defecto) */
+  --bg: #fbf7ee;
+  --bg-2: #f2ebdb;
+  --surface: #ffffff;
+  --ink: #122c3d;
+  --text: #122c3d;
+  --soft: #4d6471;
+  --muted: #71838a;
+  --line: #122c3d1f;
+  --cream: #f6f1e4;
+  --accent: var(--gold-deep);   /* dorado legible sobre fondo claro */
+  --header-bg: #fbf7eef2;
+
+  font-family: "Manrope Variable", "Manrope", system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+
+  --serif: "Fraunces Variable", "Fraunces", Georgia, serif;
+}
+
+html[data-theme="dark"] {
+  --bg: #0d2230;
+  --bg-2: #122c3d;
+  --surface: #17374a;
+  --text: #f4efe3;
+  --ink: #f4efe3;
+  --soft: #a9bfc9;
+  --muted: #8aa3ae;
+  --line: #ffffff22;
+  --accent: var(--gold-hi);
+  --header-bg: #0d2230f0;
+}

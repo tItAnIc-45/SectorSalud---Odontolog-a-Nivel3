@@ -1,0 +1,23 @@
+/* ── 05 · Especialistas ── */
+.team { background: var(--bg); }
+.team-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 100px; align-items: center; }
+.team-copy > p { font-size: 15px; line-height: 1.85; color: var(--soft); margin: 24px 0 0; max-width: 500px; }
+.check-list { list-style: none; padding: 0; margin: 28px 0 22px; display: grid; gap: 14px; }
+.check-list li { display: flex; align-items: center; gap: 14px; font-size: 14.5px; font-weight: 600; color: var(--text); }
+.check-list li > span { width: 26px; height: 26px; flex-shrink: 0; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: #14283a; }
+.check-list svg { width: 18px; color: var(--gold); }
+.check-list li > span svg { width: 14px; color: inherit; }
+.team-photo { position: relative; height: 560px; }
+.team-frame {
+  height: 100%; border-radius: 240px 28px 240px 28px; overflow: hidden;
+  box-shadow: 0 0 0 1px var(--line), 0 0 0 12px var(--bg), 0 0 0 13px #25c4d28c, 0 30px 60px #122c3d26;
+}
+.team-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.team-stamp {
+  position: absolute; left: -38px; bottom: 34px; width: 156px; height: 156px; border-radius: 50%;
+  background: linear-gradient(145deg, var(--gold-hi), var(--gold)); color: #14283a;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  box-shadow: 0 16px 36px #e9b93a55, 0 0 0 6px var(--bg);
+}
+.team-stamp img { width: 62px; height: auto; margin-top: 2px; }
+.team-stamp small { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-align: center; width: 116px; line-height: 1.25; }

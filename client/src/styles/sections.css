@@ -1,0 +1,8 @@
+/* ==========================================================================
+   SECCIONES GENERALES
+   ========================================================================== */
+.section { padding: 128px 0; background: var(--bg); }
+.section h2 { font-size: clamp(36px, 4.2vw, 60px); line-height: 1.06; margin: 22px 0 0; }
+.section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 60px; margin-bottom: 56px; }
+.section-heading h2 { max-width: 620px; }
+.section-heading > p { max-width: 340px; color: var(--soft); font-size: 15px; line-height: 1.8; margin: 0 0 8px; }

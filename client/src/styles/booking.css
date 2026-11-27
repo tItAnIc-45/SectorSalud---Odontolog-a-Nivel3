@@ -1,0 +1,33 @@
+/* ── 06 · Reservar cita ── */
+.appointment { position: relative; overflow: hidden; background: linear-gradient(160deg, #122c3d, #0d2230); color: #fff; }
+.appointment::before {
+  content: ""; position: absolute; width: 640px; height: 640px; right: -220px; top: -200px; border-radius: 50%;
+  background: radial-gradient(circle, #25c4d233, transparent 68%);
+}
+.appointment .tag { color: var(--gold-hi); }
+.appointment-grid { position: relative; display: grid; grid-template-columns: 1fr .95fr; gap: 90px; align-items: center; }
+.appointment h2 { font-size: clamp(36px, 4.4vw, 62px); line-height: 1.06; margin: 24px 0; }
+.appointment-copy > p { font-size: 16px; line-height: 1.8; color: #c0d4da; max-width: 460px; margin: 0 0 32px; }
+.appointment-copy > p.have-account { margin: 22px 0 0; font-size: 13.5px; }
+
+.how-steps { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+.how-steps::before {
+  content: ""; position: absolute; left: 41px; top: 40px; bottom: 40px; width: 0; border-left: 2px dashed #e9b93a66;
+}
+.how-steps li {
+  position: relative; display: flex; align-items: center; gap: 20px; padding: 22px 26px 22px 22px;
+  background: #ffffff0d; border: 1px solid #ffffff1f; border-radius: 20px; backdrop-filter: blur(6px);
+  transition: transform .3s, border-color .3s, background .3s;
+}
+.how-steps li:hover { transform: translateX(8px); border-color: #e9b93a88; background: #ffffff14; }
+.how-steps li > span {
+  position: relative; width: 38px; height: 38px; flex-shrink: 0; display: grid; place-items: center;
+  border-radius: 50%; background: linear-gradient(135deg, var(--gold-hi), var(--gold)); color: #14283a;
+  box-shadow: 0 0 0 6px #122c3d;
+}
+.how-steps li > span svg { width: 18px; height: 18px; }
+.how-steps li > div { flex: 1; }
+.how-steps strong { display: block; font-size: 16px; font-family: var(--serif); font-weight: 500; }
+.how-steps small { display: block; font-size: 13.5px; color: #b6cbd2; margin-top: 4px; line-height: 1.5; }
+.how-steps em { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 44px; line-height: 1; color: #ffffff26; }
+.steps-bird { position: absolute; right: -14px; top: -78px; width: 118px; filter: drop-shadow(0 10px 14px #0006); pointer-events: none; }
