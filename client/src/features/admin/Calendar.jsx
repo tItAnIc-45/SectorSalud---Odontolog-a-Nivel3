@@ -4,6 +4,7 @@ import { api, friendlyError } from "@/lib/api.js";
 import { useSite } from "@/context/SiteContext.jsx";
 import { MONTHS, addDays, fmtHour, fmtLong, fromISO, pad, startOfWeek, toISO } from "@/lib/dates.js";
 import { Notice, PageHead } from "@/features/admin/ui.jsx";
+import {BRANCHES,getProfessionals} from '@shared/experience.js';
 
 const WEEKDAYS = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"];
 const STATUS_LABEL = { enviado: "Enviado", simulado: "Simulado", error: "Con error" };
@@ -11,9 +12,11 @@ const STATUS_LABEL = { enviado: "Enviado", simulado: "Simulado", error: "Con err
 // Calendario para quien designa los turnos: se ve el mes completo, quién tiene cada hora
 // y se puede asignar una hora libre a un paciente. La base de datos impide turnos duplicados.
 export default function Calendar() {
-  const { serviceOptions } = useSite();
+  const { serviceOptions,content } = useSite();
+  const professionals=getProfessionals(content.professionals);
   const today = new Date(), todayISO = toISO(today);
   const [month, setMonth] = useState(todayISO.slice(0, 7));
+  const [branch,setBranch]=useState('lima');
   const [data, setData] = useState(null);
   const [selected, setSelected] = useState(todayISO);
   const [patients, setPatients] = useState([]);
@@ -32,9 +35,9 @@ export default function Calendar() {
 
   const byDay = useMemo(() => {
     const map = {};
-    (data?.appointments || []).forEach((a) => { (map[a.day] ||= []).push(a); });
+    (data?.appointments || []).filter(a=>(a.branch_id||'lima')===branch).forEach((a) => { (map[a.day] ||= []).push(a); });
     return map;
-  }, [data]);
+  }, [data,branch]);
   const blocked = useMemo(() => Object.fromEntries((data?.blocked || []).map((b) => [b.day, b.reason || "Sin atención"])), [data]);
 
   const [y, m] = month.split("-").map(Number);
@@ -56,7 +59,7 @@ export default function Calendar() {
     if (!form.user_id) return setMsg({ type: "error", text: "Elige un paciente de la lista." });
     setBusy(true); setMsg(null);
     try {
-      const a = await api.admin.assignAppointment({ user_id: Number(form.user_id), day: selected, slot: form.slot, service: form.service });
+      const a = await api.admin.assignAppointment({ user_id: Number(form.user_id), day: selected, slot: form.slot, service: form.service,branch_id:branch,professional_id:form.professional_id||'any' });
       setMsg({ type: "ok", text: `Turno asignado a ${a.full_name}. Le enviamos la confirmación por correo.` });
       setForm(null);
     } catch (er) { setMsg({ type: "error", text: friendlyError(er) }); setForm(null); }
@@ -77,6 +80,7 @@ export default function Calendar() {
   return (
     <div className="admin-page">
       <PageHead title="Calendario de turnos">Mira quién tiene cada hora y designa turnos sin riesgo de duplicarlos.</PageHead>
+      <label className="field admin-branch-filter"><span className="lbl">Sede</span><select value={branch} onChange={e=>{setBranch(e.target.value);setForm(null);}}>{BRANCHES.map(b=><option key={b.id} value={b.id}>{b.city}</option>)}</select></label>
 
       <div className="cal-layout">
         <section className="panel cal" aria-label="Calendario del mes">
@@ -148,6 +152,7 @@ export default function Calendar() {
                 <select value={form.service} onChange={(e) => setForm({ ...form, service: e.target.value })}>{serviceOptions.map((s) => <option key={s}>{s}</option>)}</select>
               </label>
               <div className="editor-actions">
+                <label className="field"><span className="lbl">Profesional asignado</span><select value={form.professional_id||'any'} onChange={e=>setForm({...form,professional_id:e.target.value})}><option value="any">Pendiente de asignar</option>{professionals.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}</select></label>
                 <button className="btn btn-gold" disabled={busy}>{busy ? "Asignando…" : "Confirmar turno"}</button>
                 <button type="button" className="btn-ghost" onClick={() => setForm(null)}>Cancelar</button>
               </div>

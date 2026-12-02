@@ -7,6 +7,8 @@ import { fileURLToPath, URL } from "node:url";
 // Modo "real" (npm run dev:full): se conecta al servidor Express y a MySQL. Sin él, modo demostración.
 export default defineConfig(({ mode }) => ({
   plugins: [react()],
+  // Demo y servidor real pueden probarse a la vez sin invalidar sus módulos entre sí.
+  cacheDir: mode === 'real' ? 'node_modules/.vite-real' : 'node_modules/.vite-demo',
   envDir: "..",
   define: { __USE_BACKEND__: JSON.stringify(mode === "real") },
   resolve: {

@@ -17,7 +17,14 @@ CREATE TABLE IF NOT EXISTS users (
   password_hash VARCHAR(100) NOT NULL,                 -- contraseña cifrada con bcrypt
   full_name     VARCHAR(100) NOT NULL DEFAULT '',
   phone         VARCHAR(20)  NOT NULL DEFAULT '',
-  role          ENUM('patient','admin') NOT NULL DEFAULT 'patient',
+  role          ENUM('patient','admin','specialist') NOT NULL DEFAULT 'patient',
+  document_type VARCHAR(8) NULL,
+  document_number VARCHAR(20) NULL,
+  gender VARCHAR(20) NOT NULL DEFAULT 'unspecified',
+  professional_id VARCHAR(30) NULL,
+  active TINYINT(1) NOT NULL DEFAULT 1,
+  UNIQUE KEY unique_identity (document_type, document_number),
+  UNIQUE KEY unique_professional (professional_id),
   created_at    DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -130,3 +137,15 @@ WHERE NOT EXISTS (SELECT 1 FROM services);
 -- NOTA: la cuenta de administrador NO se inserta aquí porque su contraseña
 -- debe guardarse cifrada con bcrypt. La app la crea sola al arrancar
 -- (admin@tuplus.pe / CambiaEstaClave2026, configurable en .env).
+
+-- Trazabilidad de cambios de asistencia realizados por especialistas.
+CREATE TABLE IF NOT EXISTS appointment_events (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  appointment_id INT NOT NULL,
+  actor_id INT NULL,
+  previous_status VARCHAR(20) NOT NULL,
+  next_status VARCHAR(20) NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_event_appointment FOREIGN KEY (appointment_id) REFERENCES appointments(id) ON DELETE CASCADE,
+  CONSTRAINT fk_event_actor FOREIGN KEY (actor_id) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

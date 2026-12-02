@@ -37,25 +37,47 @@ export async function initDb() {
       password_hash VARCHAR(100) NOT NULL,
       full_name     VARCHAR(100) NOT NULL DEFAULT '',
       phone         VARCHAR(20)  NOT NULL DEFAULT '',
-      role          ENUM('patient','admin') NOT NULL DEFAULT 'patient',
+      role          ENUM('patient','admin','specialist') NOT NULL DEFAULT 'patient',
+      document_type VARCHAR(8) NULL,
+      document_number VARCHAR(20) NULL,
+      gender VARCHAR(20) NOT NULL DEFAULT 'unspecified',
+      professional_id VARCHAR(30) NULL,
+      active TINYINT(1) NOT NULL DEFAULT 1,
+      UNIQUE KEY unique_identity (document_type, document_number),
+      UNIQUE KEY unique_professional (professional_id),
       created_at    DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
     ) ${T}`,
     // slot_key = "AAAA-MM-DD HH:MM" mientras la cita está confirmada; NULL si se cancela.
     // El índice único sobre slot_key impide que dos personas tomen la misma hora.
     `CREATE TABLE IF NOT EXISTS appointments (
       id         INT AUTO_INCREMENT PRIMARY KEY,
-      user_id    INT NOT NULL,
+      user_id    INT NULL,
       day        VARCHAR(10) NOT NULL,
       slot       VARCHAR(5)  NOT NULL,
       service    VARCHAR(100) NOT NULL,
       status     ENUM('confirmed','cancelled','completed','no_show') NOT NULL DEFAULT 'confirmed',
-      slot_key   VARCHAR(20) NULL,
+      slot_key   VARCHAR(80) NULL,
+      branch_id VARCHAR(30) NOT NULL DEFAULT 'lima',
+      professional_id VARCHAR(30) NOT NULL DEFAULT 'any',
+      guest_name VARCHAR(100) NULL,
+      guest_email VARCHAR(120) NULL,
+      guest_phone VARCHAR(20) NULL,
       assigned_by INT NULL,
       created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
       UNIQUE KEY one_active_per_slot (slot_key),
       KEY idx_appt_user (user_id),
       KEY idx_appt_day (day),
       CONSTRAINT fk_appt_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    ) ${T}`,
+    `CREATE TABLE IF NOT EXISTS appointment_events (
+      id INT AUTO_INCREMENT PRIMARY KEY,
+      appointment_id INT NOT NULL,
+      actor_id INT NULL,
+      previous_status VARCHAR(20) NOT NULL,
+      next_status VARCHAR(20) NOT NULL,
+      created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      CONSTRAINT fk_event_appointment FOREIGN KEY (appointment_id) REFERENCES appointments(id) ON DELETE CASCADE,
+      CONSTRAINT fk_event_actor FOREIGN KEY (actor_id) REFERENCES users(id) ON DELETE SET NULL
     ) ${T}`,
     `CREATE TABLE IF NOT EXISTS treatments (
       id         INT AUTO_INCREMENT PRIMARY KEY,
@@ -107,6 +129,21 @@ export async function initDb() {
     ) ${T}`
   ];
   for (const s of stmts) await pool.query(s);
+  // Las cuentas existentes conservan su acceso; el documento se puede completar en Mis datos.
+  const userColumns = await all('SHOW COLUMNS FROM users');
+  if (!userColumns.find(c => c.Field === 'role')?.Type.includes("'specialist'")) await pool.query("ALTER TABLE users MODIFY role ENUM('patient','admin','specialist') NOT NULL DEFAULT 'patient'");
+  const userAdditions = {document_type:'VARCHAR(8) NULL', document_number:'VARCHAR(20) NULL', gender:"VARCHAR(20) NOT NULL DEFAULT 'unspecified'", professional_id:'VARCHAR(30) NULL', active:'TINYINT(1) NOT NULL DEFAULT 1'};
+  for (const [name, type] of Object.entries(userAdditions)) if (!userColumns.some(c => c.Field === name)) await pool.query(`ALTER TABLE users ADD COLUMN ${name} ${type}`);
+  const userIndexes = await all('SHOW INDEX FROM users');
+  if (!userIndexes.some(i => i.Key_name === 'unique_identity')) await pool.query('ALTER TABLE users ADD UNIQUE KEY unique_identity (document_type, document_number)');
+  if (!userIndexes.some(i => i.Key_name === 'unique_professional')) await pool.query('ALTER TABLE users ADD UNIQUE KEY unique_professional (professional_id)');
   // Bases creadas con versiones anteriores: agrega los estados de asistencia.
   await pool.query("ALTER TABLE appointments MODIFY status ENUM('confirmed','cancelled','completed','no_show') NOT NULL DEFAULT 'confirmed'");
+  // Migración idempotente y conservadora: mantiene cuentas, citas y cancelaciones existentes.
+  const columns=await all('SHOW COLUMNS FROM appointments');
+  const additions={branch_id:"VARCHAR(30) NOT NULL DEFAULT 'lima'",professional_id:"VARCHAR(30) NOT NULL DEFAULT 'any'",guest_name:'VARCHAR(100) NULL',guest_email:'VARCHAR(120) NULL',guest_phone:'VARCHAR(20) NULL'};
+  for(const [name,type] of Object.entries(additions))if(!columns.some(c=>c.Field===name))await pool.query(`ALTER TABLE appointments ADD COLUMN ${name} ${type}`);
+  if(columns.find(c=>c.Field==='user_id')?.Null==='NO')await pool.query('ALTER TABLE appointments MODIFY user_id INT NULL');
+  if(columns.find(c=>c.Field==='slot_key')?.Type!=='varchar(80)')await pool.query('ALTER TABLE appointments MODIFY slot_key VARCHAR(80) NULL');
+  await pool.query("UPDATE appointments SET slot_key=CONCAT(branch_id,'|',day,' ',slot) WHERE slot_key IS NOT NULL AND slot_key NOT LIKE '%|%'");
 }
