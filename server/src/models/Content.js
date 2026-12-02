@@ -1,5 +1,5 @@
 import { Setting } from "./Setting.js";
-import { SECTIONS, defaultsFor, DEFAULT_SCHEDULE, DEFAULT_WEEKS_AHEAD } from "../../../shared/defaultContent.js";
+import { SECTIONS, resolveSection, DEFAULT_SCHEDULE, DEFAULT_WEEKS_AHEAD } from "../../../shared/defaultContent.js";
 
 const sectionOf = (key) => SECTIONS.find((s) => s.key === key);
 
@@ -8,7 +8,7 @@ export const Content = {
   has: (key) => !!sectionOf(key),
   // Valores guardados encima de los valores por defecto.
   async section(key) {
-    return { ...defaultsFor(key), ...((await Setting.get(`content:${key}`)) || {}) };
+    return resolveSection(key, (await Setting.get(`content:${key}`)) || {});
   },
   async all() {
     const entries = await Promise.all(SECTIONS.map(async (s) => [s.key, await Content.section(s.key)]));

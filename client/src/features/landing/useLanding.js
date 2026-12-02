@@ -36,8 +36,8 @@ export function useLanding() {
   return {
     c, g, services, schedule, user, tel, waLink,
     isAdmin: user?.role === "admin",
-    ctaTo: user ? "/portal" : "/cita",
-    ctaLabel: user ? "Mi portal" : "Reservar cita",
+    ctaTo: user ? "/cita" : "/acceso?modo=registro",
+    ctaLabel: user ? "Agendar cita" : "Registrarme",
     mapQuery: encodeURIComponent(g.address ? `${g.address}, ${g.city}` : g.mapQuery),
     num: sectionNumbers(c)
   };

@@ -28,7 +28,7 @@ export const AdminController = {
     const a = await Appointment.findById(Number(req.params.id));
     if (!a || a.status === "cancelled") throw new HttpError(404, "No encontramos esa cita.");
     if (!["confirmed", "completed", "no_show"].includes(req.body.status)) throw bad("Estado inválido.");
-    await Appointment.setStatus(a.id, req.body.status);
+    await Appointment.setStatus(a.id, req.body.status, req.user.id);
     res.json(await Appointment.findFull(a.id));
   },
   async appointments(req, res) {
@@ -52,7 +52,7 @@ export const AdminController = {
   async assignAppointment(req, res) {
     const patient = await User.findById(Number(req.body.user_id));
     if (!patient) throw bad("Elige un paciente de la lista.");
-    const created = await bookSlot({ userId: patient.id, day: req.body.day, slot: req.body.slot, service: str(req.body.service, 80), assignedBy: req.user.id, asAdmin: true });
+    const created = await bookSlot({ userId: patient.id, day: req.body.day, slot: req.body.slot, service: str(req.body.service, 100), branch_id:req.body.branch_id,professional_id:req.body.professional_id,assignedBy: req.user.id, asAdmin: true });
     res.status(201).json(await Appointment.findFull(created.id));
   },
 

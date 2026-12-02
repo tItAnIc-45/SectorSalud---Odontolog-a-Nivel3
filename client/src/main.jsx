@@ -7,8 +7,6 @@ import { SiteProvider } from "@/context/SiteContext.jsx";
 import "@fontsource-variable/fraunces/index.css";
 import "@fontsource-variable/fraunces/wght-italic.css";
 import "@fontsource-variable/manrope/index.css";
-import "@fontsource-variable/playfair-display/index.css";
-import "@fontsource-variable/dm-sans/index.css";
 import "./styles/index.css";
 
 // Si una foto externa no carga (sin internet o enlace roto), se muestra una ilustración local en su lugar.

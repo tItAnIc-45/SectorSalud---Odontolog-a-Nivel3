@@ -4,6 +4,7 @@ import { Setting } from "../models/Setting.js";
 import { sendMail } from "./mailer.js";
 import { buildICS } from "./ics.js";
 import { escapeHtml as h, fmtHour, fmtLong } from "./format.js";
+import {getBranches} from '../../../shared/experience.js';
 
 export const staffEmail = async () => (await Setting.get("notifyEmail")) || NOTIFY_EMAIL || "";
 
@@ -22,9 +23,10 @@ const when = (a) => `${fmtLong(a.day)}, ${fmtHour(a.slot)}`;
 // Cita nueva: confirmación al paciente (con archivo de calendario) y aviso a quien designa los turnos.
 export async function notifyBooked(a) {
   const g = await Content.section("general");
-  const ics = buildICS({ id: a.id, day: a.day, slot: a.slot, service: a.service, clinic: g.name, address: g.address || g.city });
+  const branch=getBranches(await Content.section('branches')).find(b=>b.id===(a.branch_id||'lima'));
+  const place=branch?`${branch.address}, ${branch.city}`:g.address || g.city;
+  const ics = buildICS({ id: a.id, day: a.day, slot: a.slot, service: a.service, clinic: g.name, address: place });
   const first = a.full_name.split(" ")[0];
-  const place = g.address || g.city;
 
   await sendMail({
     to: a.email,
@@ -40,7 +42,7 @@ export async function notifyBooked(a) {
     to: staff,
     subject: `Nueva cita: ${a.full_name}, ${when(a)}`,
     text: `Se reservó una cita.\n\nPaciente: ${a.full_name}\nTeléfono: ${a.phone}\nCorreo: ${a.email}\nDía y hora: ${when(a)}\nTratamiento: ${a.service}\n\nRevísala en el calendario: ${PUBLIC_URL}/admin/calendario`,
-    html: wrap("Nueva cita reservada", [["Paciente", a.full_name], ["Teléfono", a.phone || "–"], ["Correo", a.email], ["Día y hora", when(a)], ["Tratamiento", a.service]],
+    html: wrap("Nueva cita reservada", [["Paciente", a.full_name], ["Teléfono", a.phone || "–"], ["Correo", a.email], ["Día y hora", when(a)], ["Tratamiento", a.service],["Sede",place]],
       `Revísala en el <a href="${PUBLIC_URL}/admin/calendario">calendario del panel</a> antes de asignar otro turno.`)
   });
 }

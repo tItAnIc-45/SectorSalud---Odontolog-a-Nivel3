@@ -2,6 +2,7 @@
 // Lo usan el servidor (para validar y guardar) y el panel (para armar los formularios).
 // Para agregar un campo editable nuevo, solo añádelo aquí.
 
+import { EXPERIENCE_SECTIONS } from './experience.js';
 const UNSPLASH = (id, w = 1200) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=85`;
 
 // Genera pares título/texto numerados (p1Title, p1Text, p2Title...) para listas de tarjetas.
@@ -13,13 +14,14 @@ const vis = { key: "visible", label: "Mostrar esta sección", type: "bool", defa
 
 // type: text | textarea | image | url | bool
 export const SECTIONS = [
+  ...EXPERIENCE_SECTIONS,
   {
     key: "general",
     label: "Datos de la clínica",
     help: "Nombre, contacto, horario y redes. Se muestran en toda la página.",
     fields: [
       { key: "name", label: "Nombre de la clínica", type: "text", default: "Tu Plus Odontología" },
-      { key: "logo", label: "Logo", type: "image", default: "/img/logo-tuplus.png" },
+      { key: "logo", label: "Logo", type: "image", default: "/img/ilustraciones/logo-claro.svg" },
       { key: "city", label: "Ciudad", type: "text", default: "Lima, Perú" },
       { key: "address", label: "Dirección exacta", type: "text", default: "" },
       { key: "phone", label: "Teléfono", type: "text", default: "" },
@@ -59,7 +61,7 @@ export const SECTIONS = [
       { key: "text", label: "Texto", type: "textarea", default: "En Tu Plus Odontología combinamos atención cercana, tecnología y cuidado profesional para acompañarte en cada sonrisa." },
       { key: "buttonText", label: "Texto del botón", type: "text", default: "Agenda tu cita" },
       { key: "linkText", label: "Texto del enlace", type: "text", default: "Conoce nuestros tratamientos" },
-      { key: "image", label: "Imagen principal", type: "image", default: UNSPLASH("photo-1606811971618-4486d14f3f99", 1500) },
+      { key: "image", label: "Imagen principal", type: "image", default: "/img/consultorio-referencial.webp" },
       { key: "noteTitle", label: "Tarjeta flotante: título", type: "text", default: "Cuidado integral" },
       { key: "noteText", label: "Tarjeta flotante: texto", type: "text", default: "Para cada etapa de tu vida" },
       { key: "proofTitle", label: "Sello: título", type: "text", default: "Tu sonrisa, nuestra prioridad" },
@@ -79,7 +81,7 @@ export const SECTIONS = [
       { key: "lead", label: "Frase destacada", type: "text", default: "Creemos que ir al dentista debe sentirse sencillo, seguro y cercano." },
       { key: "text", label: "Texto", type: "textarea", default: "Por eso cuidamos cada detalle: desde la primera consulta hasta el seguimiento de tu tratamiento. Nuestro objetivo es que te sientas acompañado y tengas la información necesaria para cuidar tu salud bucal." },
       { key: "linkText", label: "Texto del enlace", type: "text", default: "Conoce nuestro enfoque" },
-      { key: "image", label: "Imagen", type: "image", default: UNSPLASH("photo-1629909613654-28e377c37b09", 1200) },
+      { key: "image", label: "Imagen", type: "image", default: "/img/consultorio-referencial.webp" },
       { key: "caption", label: "Texto sobre la imagen", type: "text", default: "Un espacio pensado para ti" },
       { key: "v1Title", label: "Valor 1: título", type: "text", default: "Confianza" },
       { key: "v1Text", label: "Valor 1: texto", type: "text", default: "Información clara" },
@@ -120,12 +122,13 @@ export const SECTIONS = [
     fields: [
       vis,
       { key: "eyebrow", label: "Frase pequeña superior", type: "text", default: "Resultados" },
-      { key: "title", label: "Título", type: "text", default: "Mira la diferencia." },
-      { key: "text", label: "Texto", type: "textarea", default: "Arrastra la barra para comparar. Cada caso se planifica con una evaluación previa y puede variar entre personas." },
+      { key: "title", label: "Título", type: "text", default: "Un espacio para mostrar el proceso completo." },
+      { key: "text", label: "Texto", type: "textarea", default: "Tres casos de ejemplo, todavía sin fotografías de pacientes. Desliza las barras para probar la comparación." },
       { key: "beforeLabel", label: "Etiqueta de la imagen izquierda", type: "text", default: "Antes" },
       { key: "afterLabel", label: "Etiqueta de la imagen derecha", type: "text", default: "Después" },
-      { key: "before", label: "Imagen de antes", type: "image", default: "/img/art/antes.svg" },
-      { key: "after", label: "Imagen de después", type: "image", default: "/img/art/despues.svg" },
+      { key: "before", label: "Caso 1: imagen de antes", type: "image", default: "" },
+      { key: "after", label: "Caso 1: imagen de después", type: "image", default: "" },
+      ...[2,3].flatMap(i => [{ key: `before${i}`, label: `Caso ${i}: imagen de antes`, type: "image", default: "" }, { key: `after${i}`, label: `Caso ${i}: imagen de después`, type: "image", default: "" }]),
       ...pairs("b", "Dato", [
         ["Evaluación inicial", "Revisamos tu salud bucal y definimos objetivos contigo."],
         ["Plan por etapas", "Cada paso queda anotado en tu historial."],
@@ -183,12 +186,12 @@ export const SECTIONS = [
   {
     key: "plans",
     label: "Planes de cuidado",
-    help: "Tres planes de ejemplo. Los precios son de muestra: reemplázalos por los de tu clínica.",
+    help: "Planes y precios confirmados por el responsable del proyecto. Revisa los servicios incluidos antes de publicar.",
     fields: [
       vis,
       { key: "eyebrow", label: "Frase pequeña superior", type: "text", default: "Planes" },
       { key: "title", label: "Título", type: "text", default: "Elige cómo cuidarte." },
-      { key: "text", label: "Texto", type: "textarea", default: "Precios de ejemplo para mostrar la plantilla. Cámbialos desde el panel." },
+      { key: "text", label: "Texto", type: "textarea", default: "Compara las opciones de cuidado y consulta cuál se adapta a ti." },
       { key: "p1Name", label: "Plan 1: nombre", type: "text", default: "Revisión" },
       { key: "p1Price", label: "Plan 1: precio", type: "text", default: "S/ 80" },
       { key: "p1Note", label: "Plan 1: nota", type: "text", default: "por visita" },
@@ -230,9 +233,9 @@ export const SECTIONS = [
       { key: "title", label: "Título", type: "text", default: "Lo que más nos preguntan." },
       { key: "text", label: "Texto", type: "textarea", default: "Si tu duda no está aquí, escríbenos." },
       ...pairs("q", "Pregunta", [
-        ["¿Cómo reservo?", "Crea tu cuenta, elige un día y una hora libres y confirma. La cita queda reservada al instante."],
-        ["¿Recibo confirmación?", "Sí. Te llega un correo con el día, la hora y un archivo para agregarla a tu calendario."],
-        ["¿Puedo cancelar?", "Sí, desde tu portal. La hora queda libre para otra persona."],
+        ["¿Cómo reservo?", "Elige tratamiento, sede, preferencia de profesional y horario. Completa tus datos y descarga el comprobante PDF. No necesitas crear una cuenta."],
+        ["¿Recibo confirmación?", "Al finalizar puedes descargar un PDF con la información de tu reserva. Por ahora el comprobante se descarga en tu dispositivo."],
+        ["¿Puedo cancelar?", "Si reservaste con tu cuenta, puedes gestionar la cita desde Mis citas. Para reservas como invitado, conserva tu referencia y solicita ayuda a la sede. En la demostración, el administrador puede gestionar la reserva."],
         ["¿Cuánto dura una cita?", "Una hora."],
         ["¿Atienden niños?", "Sí, tenemos odontopediatría."],
         ["¿Qué tratamiento necesito?", "Reserva una evaluación general. Te explicamos las opciones y su costo."]
@@ -282,8 +285,8 @@ export const SECTIONS = [
       { key: "equipoTitle", label: "Equipo: título", type: "text", default: "Personas que cuidan de personas." },
       { key: "equipoText", label: "Equipo: texto", type: "text", default: "Conoce cómo trabajamos y qué áreas atendemos." },
       { key: "resultadosEyebrow", label: "Resultados: frase superior", type: "text", default: "Resultados" },
-      { key: "resultadosTitle", label: "Resultados: título", type: "text", default: "Sonrisas que hablan por sí solas." },
-      { key: "resultadosText", label: "Resultados: texto", type: "text", default: "Compara el antes y el después de un tratamiento." },
+      { key: "resultadosTitle", label: "Resultados: título", type: "text", default: "Antes y después, con perspectiva." },
+      { key: "resultadosText", label: "Resultados: texto", type: "text", default: "Explora tres espacios de ejemplo con comparadores interactivos, todavía sin fotografías." },
       { key: "planesEyebrow", label: "Planes: frase superior", type: "text", default: "Planes" },
       { key: "planesTitle", label: "Planes: título", type: "text", default: "Elige cómo cuidarte." },
       { key: "planesText", label: "Planes: texto", type: "text", default: "Opciones pensadas para cada etapa de tu vida." },
@@ -323,22 +326,22 @@ export const SECTIONS = [
     help: "Texto de la página Privacidad.",
     fields: [
       { key: "p1Title", label: "Bloque 1: título", type: "text", default: "Qué datos recogemos" },
-      { key: "p1Text", label: "Bloque 1: texto", type: "textarea", default: "Recogemos los datos que nos das al crear tu cuenta y al reservar una cita: nombre, correo, teléfono y el tratamiento que consultas." },
+      { key: "p1Text", label: "Bloque 1: texto", type: "textarea", default: "La reserva solicita tu nombre, correo, celular, tratamiento, sede, preferencia de profesional y horario. Crear una cuenta es opcional. En el modo conectado, tu contraseña no se guarda como texto legible." },
       { key: "p2Title", label: "Bloque 2: título", type: "text", default: "Para qué los usamos" },
-      { key: "p2Text", label: "Bloque 2: texto", type: "textarea", default: "Usamos tus datos para confirmar tus citas, enviarte recordatorios y mantener tu historial de atención. No los vendemos ni los compartimos con terceros para publicidad." },
-      { key: "p3Title", label: "Bloque 3: título", type: "text", default: "Tus derechos" },
-      { key: "p3Text", label: "Bloque 3: texto", type: "textarea", default: "Puedes pedirnos ver, corregir o eliminar tus datos cuando quieras, escribiéndonos por los medios de contacto de esta página." },
-      { key: "p4Title", label: "Bloque 4: título", type: "text", default: "Nota para la clínica" },
-      { key: "p4Text", label: "Bloque 4: texto", type: "textarea", default: "Este es un texto de ejemplo. Antes de publicar el sitio, reemplázalo por el aviso de privacidad de tu clínica, revisado por un profesional legal." }
+      { key: "p2Text", label: "Bloque 2: texto", type: "textarea", default: "Los datos permiten gestionar la cita y crear tu comprobante. El PDF se genera en tu dispositivo y se descarga cuando lo solicitas. El asistente de preguntas frecuentes funciona dentro de esta página y no envía tus preguntas a un servicio de inteligencia artificial externo." },
+      { key: "p3Title", label: "Bloque 3: título", type: "text", default: "Almacenamiento de esta demostración" },
+      { key: "p3Text", label: "Bloque 3: texto", type: "textarea", default: "En modo demostración la información se guarda en este navegador. Puedes borrarla con Reiniciar la demo. En el modo conectado, las reservas se guardan en la base de datos del sitio y pueden ser gestionadas por el administrador. Usa únicamente datos de prueba durante esta revisión." },
+      { key: "p4Title", label: "Bloque 4: título", type: "text", default: "Responsable y canal de atención" },
+      { key: "p4Text", label: "Bloque 4: texto", type: "textarea", default: "El responsable del tratamiento, el canal para solicitudes sobre tus datos y los plazos de conservación están pendientes de confirmar. Las direcciones y responsables de sedes mostrados son ficticios. Esta información deberá completarse junto con el aviso de privacidad antes de ofrecer atención real." }
     ]
   },
   {
     key: "theme",
     label: "Apariencia",
-    help: "Cambia la paleta, las tipografías y el tema del sitio sin tocar código.",
+    help: "Prueba las cuatro paletas y los modos claro y oscuro antes de guardar. La identidad usa Fraunces y Manrope.",
     fields: [
-      { key: "preset", label: "Paleta de colores", type: "select", default: "noche", options: [["noche", "Azul noche y dorado"], ["bosque", "Verde bosque y coral"], ["vino", "Vino y rosa"], ["cielo", "Azul cielo y menta"]] },
-      { key: "fonts", label: "Tipografías", type: "select", default: "editorial", options: [["editorial", "Fraunces y Manrope (editorial)"], ["clasica", "Playfair Display y DM Sans (clásica)"]] },
+      { key: "preset", label: "Paleta de colores", type: "select", default: "bosque", options: [["bosque", "Verde jade y blanco · video"], ["noche", "Azul noche y dorado"], ["vino", "Vino y rosa"], ["cielo", "Azul cielo y menta"]] },
+      { key: "fonts", label: "Tipografías", type: "select", default: "editorial", options: [["editorial", "Fraunces y Manrope (editorial)"]] },
       { key: "mode", label: "Tema al abrir el sitio", type: "select", default: "claro", options: [["claro", "Claro"], ["oscuro", "Oscuro"]] },
       { key: "radius", label: "Esquinas de botones y tarjetas", type: "select", default: "suave", options: [["recto", "Rectas"], ["suave", "Suaves"], ["redondo", "Muy redondeadas"]] }
     ]
@@ -372,9 +375,21 @@ export const DEFAULT_WEEKS_AHEAD = 6;
 
 export const EXTRA_SERVICE_OPTIONS = ["Evaluación general", "Limpieza dental"];
 
+export const THEME_REVISION = "video-20261128";
 export const defaultsFor = (sectionKey) => {
   const s = SECTIONS.find((x) => x.key === sectionKey);
-  return s ? Object.fromEntries(s.fields.map((f) => [f.key, f.default])) : {};
+  const values = s ? Object.fromEntries(s.fields.map((f) => [f.key, f.default])) : {};
+  if (sectionKey === "theme") values.paletteRevision = THEME_REVISION;
+  return values;
+};
+// Adopta el rediseño también en configuraciones anteriores. Al guardar una
+// paleta después de esta revisión, se respeta la nueva elección del panel.
+export const resolveSection = (key, saved = {}) => {
+  const values = { ...defaultsFor(key), ...saved };
+  if (key === "theme" && saved.paletteRevision !== THEME_REVISION) {
+    return { ...values, preset: "bosque", mode: "claro", paletteRevision: THEME_REVISION };
+  }
+  return values;
 };
 export const allDefaults = () => Object.fromEntries(SECTIONS.map((s) => [s.key, defaultsFor(s.key)]));
 

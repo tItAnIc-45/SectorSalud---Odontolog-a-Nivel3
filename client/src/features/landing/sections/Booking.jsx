@@ -2,7 +2,6 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, BadgeCheck, MousePointerClick, UserPlus } from "lucide-react";
 import Tag from "@/components/ui/Tag.jsx";
-import { BIRD_FLY } from "@/lib/birds.js";
 import { useLanding } from "@/features/landing/useLanding.js";
 
 export default function Booking() {
@@ -28,7 +27,6 @@ export default function Booking() {
           {steps.map(([Icon, title, text], i) => (
             <li key={title}><span><Icon size={20} /></span><div><strong>{title}</strong><small>{text}</small></div><em>{i + 1}</em></li>
           ))}
-          <img src={BIRD_FLY} alt="" className="steps-bird" />
         </ol>
       </div>
     </section>

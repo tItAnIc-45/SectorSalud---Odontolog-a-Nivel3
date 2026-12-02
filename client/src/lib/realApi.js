@@ -37,12 +37,19 @@ export const realApi = {
   signUp: async (data) => (await post("/auth/register", data)).user,
   signIn: async (data) => (await post("/auth/login", data)).user,
   signOut: () => post("/auth/logout"),
+  updateProfile: async (data) => (await put('/auth/profile', data)).user,
   changePassword: (current, next) => post("/auth/password", { current, next }),
+  specialist: {
+    appointments: (from, to) => get(`/specialist/appointments?${new URLSearchParams({from, to})}`),
+    events: id => get(`/specialist/appointments/${id}/events`),
+    setStatus: (id, status, expected) => post(`/specialist/appointments/${id}/status`, {status, expected})
+  },
 
   // Paciente
   getTreatments: () => get("/treatments/mine"),
   getMyAppointments: () => get("/appointments/mine"),
-  getAvailability: (from, to) => get(`/availability?from=${from}&to=${to}`),
+  getAvailability: (from, to, branch = 'lima') => get(`/availability?${new URLSearchParams({from,to,branch})}`),
+  bookGuest: (data) => post('/appointments/guest', data),
   book: (data) => post("/appointments", data),
   cancel: (id) => post(`/appointments/${id}/cancel`),
   reschedule: (id, data) => post(`/appointments/${id}/reschedule`, data),
@@ -50,6 +57,9 @@ export const realApi = {
 
   // Administrador
   admin: {
+    specialists: () => get('/admin/specialists'),
+    createSpecialist: (data) => post('/admin/specialists', data),
+    setSpecialistActive: (id, active) => put(`/admin/specialists/${id}/active`, {active}),
     stats: () => get("/admin/stats"),
     content: () => get("/admin/content"),
     saveSection: (key, values) => put(`/admin/content/${key}`, values),
@@ -70,6 +80,7 @@ export const realApi = {
     setAppointmentStatus: (id, status) => post(`/admin/appointments/${id}/status`, { status }),
     cancelAppointment: (id) => post(`/admin/appointments/${id}/cancel`),
     assignAppointment: (data) => post("/admin/appointments", data),
+    assignProfessional: (id, professional_id) => put(`/admin/appointments/${id}/professional`, {professional_id}),
     calendar: (month) => get(`/admin/calendar?month=${month}`),
     notify: () => get("/admin/notify"),
     saveNotify: (email) => put("/admin/notify", { email }),

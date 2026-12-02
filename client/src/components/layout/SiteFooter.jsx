@@ -2,11 +2,11 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { Facebook, Instagram } from "lucide-react";
 import Brand from "@/components/layout/Brand.jsx";
-import { MAIN_LINKS, MORE_LINKS } from "@/components/layout/SiteHeader.jsx";
+import { MAIN_LINKS, FOOTER_LINKS } from "@/components/layout/SiteHeader.jsx";
 import { useLanding } from "@/features/landing/useLanding.js";
 
 export default function SiteFooter() {
-  const { g } = useLanding();
+  const { g, user } = useLanding();
   return (
     <footer className="footer">
       <div className="container footer-main">
@@ -19,10 +19,10 @@ export default function SiteFooter() {
           </div>
         )}
       </div>
-      <nav className="container footer-links" aria-label="Mapa del sitio">{[...MAIN_LINKS, ...MORE_LINKS].map((l) => <Link key={l.to} to={l.to}>{l.label}</Link>)}</nav>
+      <nav className="container footer-links" aria-label="Mapa del sitio">{[...MAIN_LINKS, ...FOOTER_LINKS.filter(l=>l.to!=='/portal'||user)].map(l=>l.to==='/portal'&&user?.role==='specialist'?{to:'/especialista',label:'Mi agenda'}:l).map((l) => <Link key={l.to} to={l.to}>{l.label}</Link>)}</nav>
       <div className="container footer-bottom">
         <span>© {new Date().getFullYear()} {g.name}.</span>
-        <a href="#contenido">Volver arriba</a>
+        <a href="#contenido" onClick={() => document.getElementById('contenido')?.focus({preventScroll:true})}>Volver arriba</a>
       </div>
     </footer>
   );
